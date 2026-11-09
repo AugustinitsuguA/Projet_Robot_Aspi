@@ -22,7 +22,7 @@ extern float dist_ir;
 
 void OnDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len);
 void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status);
-void us_mes(int TRIG, int ECHO);
-void ir_mes(int IR);
-
+float us_mes(int TRIG, int ECHO);
+float ir_mes(int IR);
+void cleaning_sequence();
 #endif

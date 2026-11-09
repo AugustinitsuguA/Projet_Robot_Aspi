@@ -25,7 +25,7 @@ void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
 long duration;
 float distance;
 
-void us_mes(int TRIG, int ECHO){
+float us_mes(int TRIG, int ECHO){
   // On s'assure que TRIG est à LOW
     digitalWrite(TRIG, LOW);
     delayMicroseconds(2);
@@ -46,12 +46,13 @@ void us_mes(int TRIG, int ECHO){
     Serial.print(" : ");
     Serial.print(distance);
     Serial.println(" cm");
+    return distance;
 }
 
 float volt_ir;
 float dist_ir;
 
-void ir_mes(int IR){
+float ir_mes(int IR){
   volt_ir = analogRead(IR)*3.3/4092;
   dist_ir = 3.8868 * std::pow(volt_ir,4) - 31.349 * std::pow(volt_ir,3) + 91.88 * std::pow(volt_ir,2) - 119.89 * volt_ir + 67.636;
   Serial.print("Distance capteur IR pin ");
@@ -59,4 +60,43 @@ void ir_mes(int IR){
   Serial.print(" : ");
   Serial.print(dist_ir);
   Serial.println(" cm");
+  return dist_ir;
+}
+
+float wall_dist;
+int TRIG1;
+int ECHO1;
+int TRIG2;    
+int ECHO2;
+Servo mot_g;
+Servo mot_d;
+
+void cleaning_sequence(String wall_side){
+  // On va essayer de se déplacer en gardant une distance constante par rapport au mur avec les capteurs
+  if (wall_side == "right"){
+    wall_dist = us_mes(TRIG1, ECHO1);
+    if (wall_dist < 5){
+      // On est à côté du mur, on peut avancer tout droit
+      mot_g.writeMicroseconds(2000);
+      mot_d.writeMicroseconds(2000);
+    }
+    else if (wall_dist > 15){
+      // On est trop loin du mur, on va tourner à droite
+      mot_g.writeMicroseconds(2000);
+      mot_d.writeMicroseconds(1000);
+    }
+  }
+  if (wall_side == "left"){
+    wall_dist = us_mes(TRIG2, ECHO2);
+    if (wall_dist < 5){
+      // On est à côté du mur, on peut avancer tout droit
+      mot_g.writeMicroseconds(2000);
+      mot_d.writeMicroseconds(2000);
+    }
+    else if (wall_dist > 15){
+      // On est trop loin du mur, on va tourner à gauche
+      mot_g.writeMicroseconds(1000);
+      mot_d.writeMicroseconds(2000);
+    }
+  }
 }

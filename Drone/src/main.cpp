@@ -103,7 +103,6 @@ void setup() {
 
     // Aspirateur
     pinMode(VENT_PWM, OUTPUT);
-    pinMode(VENT_EN, OUTPUT);
 
 #pragma endregion
 

@@ -3,6 +3,7 @@
 #include <Adafruit_ICM20948.h>
 #include <WiFi.h>
 #include <ESP32Servo.h>
+#include <esp_now.h>
 
 // pins du driver
 #define MOTOR_D_IN1 10
@@ -10,6 +11,87 @@
 #define MOTOR_G_IN1 12
 #define MOTOR_G_IN2 13
 
+// pin capteur ultrason
+#define TRIG_PIN 3
+#define ECHO_PIN 18
+
+// Adresse MAC du récepteur (à remplacer)
+uint8_t receiverMac[] = {0x00, 0x70, 0x07, 0x2D, 0x24, 0x9C};
+
+typedef struct struct_message {
+  String msg;
+  
+} struct_message;
+
+struct_message donneesRecues;
+
+// Callback appelé après l'envoi
+void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
+  Serial.print("Statut envoi: ");
+  Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Succès" : "Échec");
+}
+
+void OnDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len) {
+  memcpy(&donneesRecues, incomingData, sizeof(donneesRecues));
+  Serial.print("Valeur reçue: ");
+  Serial.println(donneesRecues.msg);
+  
+}
+
+void setupESPNow() {
+  
+   if (esp_now_init() != ESP_OK) {
+    Serial.println("Erreur init ESP-NOW");
+    return;
+  }
+
+
+  esp_now_register_send_cb(OnDataSent);
+
+  // Ajout du peer
+  esp_now_peer_info_t peerInfo = {};
+  memcpy(peerInfo.peer_addr, receiverMac, 6);
+  peerInfo.channel = 0;
+  peerInfo.encrypt = false;
+
+  if (esp_now_add_peer(&peerInfo) != ESP_OK) {
+    Serial.println("Erreur ajout peer");
+    return;
+  }
+  else {
+    Serial.println("Peer ajouté avec succès");
+  }
+
+  esp_now_register_recv_cb(OnDataRecv);
+
+}
+
+void envoyerDonnees(String msg) {
+  struct_message message;
+  message.msg = msg;
+  esp_err_t result = esp_now_send(receiverMac, (uint8_t *)&message, sizeof(message));
+
+  if (result == ESP_OK) {
+    Serial.println("Données envoyées avec succès");
+  } else {
+    Serial.println("Erreur envoi données");
+  }
+}
+
+float capteur_us(){
+  
+  // Mesure de distance avec le capteur ultrason
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH);
+  float distance = duration * 0.034 / 2; // Convertir la durée en distance (cm)
+
+  return distance;
+}
  
 void moteur(int pwm1 , int pwm2){
   if (pwm1 >= 0) {
@@ -96,7 +178,7 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
 
   while (nb_marche < taille_esc-1){
     
-    int delay_freq = 50; //ms
+    int delay_freq = 50; 
 
     moteur(vitesse , vitesse);
 
@@ -129,7 +211,7 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
       delay(2700);
       moteur(30 ,30);
       plateforme(client, servo_platforme,vitesse_descente,delai_descente);
-      delay(30000);
+      delay(5000);
       // attendre ordre drone
       plateforme(client, servo_platforme,vitesse_monter,delai_monter);
       delay(3000);
@@ -139,6 +221,8 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
       moteur(40,40);
       return;
     }
+
+    // a tester // client.print("ICM");client.print(";");client.print(gy);client.print(";"); - - - - - - - -
 
     delay(delay_freq); //nouveau
   }
@@ -150,6 +234,7 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
   moteur(40,40);
 }
 
+// fait bouger la plateforme à une certaine vitesse pendant un certain temps
 void plateforme(WiFiClient &client, Servo &servo_platforme, int vitesse, int temps){
   Serial.println("plateforme");
   Serial.print(vitesse);
@@ -165,19 +250,12 @@ void plateforme(WiFiClient &client, Servo &servo_platforme, int vitesse, int tem
   servo_platforme.write(90);
 }
 
-
-// fonction pour stopper les fonctions
+// fonction pour arreter les fonctions
 int arret(WiFiClient &client){
-
-  // s'il y a une nouvelle requette du gui, ca stop les fonctions.
-  // c'est pour ca que ca ne stop pas la socket persistante car 
-  // la requete a deja été acceptée 
-  WiFiClient requestClient = server.available();
-  if (requestClient) {
-    String msg = requestClient.readStringUntil('\n');
+  if (client.available()) {
+    String msg = client.readStringUntil('\n');
     msg.trim();
-    requestClient.stop();
-    if (msg == "stop") {
+    if (msg == "moteur;0;0") {
       return 1;
     }
   }
@@ -247,9 +325,11 @@ void avance_controlee(WiFiClient &client, int vitesse_1, int vitesse_2, int vite
 
       Serial.print(gyro_y);client.println(";");
 
-      client.print(gyro_y);client.print(";");
-      client.print(0);client.print(";");
-      client.print(0);client.println(";");
+      client.print("ICM;");
+      client.print(gyro.gyro.y);
+      client.println(";");
+      client.print("0");
+      client.println(";");
 
       if (arret(client)) {
         moteur(0,0);
@@ -260,19 +340,24 @@ void avance_controlee(WiFiClient &client, int vitesse_1, int vitesse_2, int vite
       delay(temps_1);
 
       // si le robot commence à pencher vers l'avant, on ralentit pour éviter le choc
-      if (gyro_y < - 0.2){ // tester plusieurs valeurs
+      if (gyro_y < - 0.1){ // tester plusieurs valeurs
         moteur(vitesse_2,vitesse_2D);
 
         // tant qu'il n'y a pas eu le choc
         while (1){
 
           icm.getEvent(&accel, &gyro, &temp, &mag);
-          gyro_x = gyro.gyro.x ;
+          
+          client.print("ICM;");
+          client.print(gyro.gyro.y);
+          client.println(";");
+          client.print("0");
+          client.println(";");
 
-          if (gyro_x > 0.42){
+          if (gyro_y > 0.42){
             x_up = 1;
           }
-          if (gyro_x < 0.38){
+          if (gyro_y < 0.38){
             x_up = 0;
           }
 
@@ -329,7 +414,16 @@ void info_etat(WiFiClient &client, sensors_event_t &accel, sensors_event_t &gyro
   client.print(gyro_y);client.print(";");
   client.print(gyro_z);client.println(";");
 
-  envoie_donnees(client, 0, 0, accel, gyro, temp, mag);
+  Serial.print(accel_x);client.print(";");
+  Serial.print(accel_y);client.print(";");
+  Serial.print(accel_z);client.print(";");
+  Serial.print(mag_x);client.print(";");
+  Serial.print(mag_y);client.print(";");
+  Serial.print(mag_z);client.print(";");
+  Serial.print(gyro_x);client.print(";");
+  Serial.print(gyro_y);client.print(";");
+  Serial.print(gyro_z);client.println(";");
+
 
 }
 
@@ -385,8 +479,10 @@ void envoie_donnees(WiFiClient &client,  int etat, int marche, sensors_event_t &
 }
 
 void monte_plateforme(){
+
   
 }
+
 // compter les nombre de tours de roue quand avance 
 void nb_avance (int &nb_tr_gauche, int &nb_tr_droite, int &nb_tr_avance, int &etat, WiFiClient client, sensors_event_t &accel, sensors_event_t &gyro,sensors_event_t &temp,sensors_event_t &mag){
 
@@ -523,4 +619,12 @@ void nb_avance (int &nb_tr_gauche, int &nb_tr_droite, int &nb_tr_avance, int &et
 
 }
 
-
+void envoyer_icm(WiFiClient &client) {
+  icm.getEvent(&accel, &gyro, &temp, &mag);
+  // float distance = capteur_us();
+  client.print("ICM;");
+  client.print(gyro.gyro.y);
+  client.print(";");
+  client.print(1);
+  client.println(";");
+}
