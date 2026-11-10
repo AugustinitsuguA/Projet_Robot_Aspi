@@ -211,7 +211,14 @@ void tourne(WiFiClient &client, int nb_tours, sensors_event_t &accel, sensors_ev
   while(nb<nb_tours){
     //Serial.println("oui");
     icm.getEvent(&accel, &gyro, &temp, &mag);
-    gx = gyro.gyro.x ;
+    gyro_y = gyro.gyro.y ;
+
+    // tracer plot - nouveau
+    client.print("ICM;");
+    client.print(gyro.gyro.y);
+    client.println(";");
+    client.print("0");
+    client.println(";")
 
     if ((gx) > 0.7){
       x_up = 1;
@@ -412,7 +419,10 @@ void envoie_donnees(WiFiClient &client,  int etat, int marche, sensors_event_t &
   client.print(marche);client.println(";");
 }
 
-void monte_plateforme(){
+// changement de groupe de marche
+// utilise les fonctions élémentaires tourne et avance controlée
+void change_groupe(WiFiClient &client, sensors_event_t &accel, sensors_event_t &gyro,sensors_event_t &temp,sensors_event_t &mag){
+
 
   
 }
