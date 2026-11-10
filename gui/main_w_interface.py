@@ -12,7 +12,7 @@ import pyqtgraph as pg
 
 
 from style import STYLE
-from popup import Popup_donnees, Popup_tourne, Popup_avance_controlee, Popup_plateforme, Popup_direction_aspi
+from popup import Popup_donnees, Popup_tourne, Popup_avance_controlee, Popup_plateforme, Popup_direction_aspi, Popup_GO
 
 import socket
 import time
@@ -61,6 +61,7 @@ class MainWindow(QMainWindow):
 
 
         # boutons 
+        self.b_GO = QPushButton("lancer système")
         self.b_monter_platforme = QPushButton("monter plateforme")
         self.b_descendre_platforme = QPushButton("descendre plateforme")
         self.b_tourne = QPushButton("tourne")
@@ -83,6 +84,7 @@ class MainWindow(QMainWindow):
         self.b_drone = QPushButton("mouvement DRONE")
         self.b_aspi_drone = QPushButton("aspiration")
 
+        left_layout.addWidget(self.b_GO)
         left_layout.addWidget(self.b_info_etat)
         # left_layout.addWidget(self.b_afficher_icm)
         # left_layout.addWidget(self.b_stop)
@@ -181,6 +183,7 @@ class MainWindow(QMainWindow):
         self.b_blocage_moteurs.clicked.connect(self.blocage_moteurs)
         self.b_init.clicked.connect(self.init_valeurs)
         self.b_sync.clicked.connect(self.sync)
+        self.b_GO.clicked.connect(self.lancer_systeme)
 
         self.b_drone.clicked.connect(self.popup_drone)
 
@@ -200,6 +203,10 @@ class MainWindow(QMainWindow):
         self.link.disconnected.connect(lambda: self.b_nb_tour_g_val.setText("Déconnecté"))
 
         self.link.connectToHost(ESP32_IP, PORT)
+
+    def lancer_systeme(self):
+        self.popup = Popup_GO(self.link)
+        self.popup.show()
 
     
     def recevoir_flux(self):
