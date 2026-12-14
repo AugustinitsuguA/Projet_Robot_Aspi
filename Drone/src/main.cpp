@@ -20,29 +20,29 @@
         WAITING
     };
 
-    // Information sur l'ESP avec qui on communique
-    esp_now_peer_info_t peerInfo;
 
-    // Affectation des broches capteur ultrason
-    #define TRIG1 32
-    #define ECHO1 33
-    #define TRIG2 26
-    #define ECHO2 25
+    // Broches capteurs ultrason (TRIG1/ECHO1/TRIG2/ECHO2) : définies dans fonctions.h
 
     // Affectation broche IR
-    #define IR 13 
+    #define IR 13  // ADC2 : le Wi-Fi est coupé pendant chaque mesure (voir ir_mes)
 
     // Affectation broche Pression
     #define PRES 35
 
     // Affectation broche Moteurs
-    #define MOT_G 22
-    #define MOT_D 23
+    #define MOT_G 23
+    #define MOT_D 22
     Servo mot_g;
     Servo mot_d;
 
     // Affecation broche ventilateur
-    #define VENT_PWM 34
+    #define VENT_PWM 14  // GPIO 34-39 = entrée seulement sur ESP32
+    //ESP32PWM vent_pwm;
+
+    // Paramètres moteur aspiration SS-2230002647 (voir fiche technique)
+    #define VENT_FREQ     152    // Hz -> période de 6579 µs
+    #define VENT_RES      16     // bits -> 65536 niveaux
+    #define VENT_PULSE_MAX 750   // µs, limite trouvée en test (ne pas dépasser)
 
     // Variable de machine à état
     State drone_state = INIT;
@@ -53,35 +53,16 @@ void setup() {
     Serial.begin(115200);
 
 #pragma region init comm wifi
-    // Configuration en mode station pour l'ESP-NOW sans se connecter à un réseau
-    WiFi.mode(WIFI_STA);
-
-    if (esp_now_init() != ESP_OK) {
-        Serial.println("Erreur init ESP-NOW");
-        return;
-    }
-    // Initialise "OnDataRecv" et "OnDataSent" comme fonction d'appel à chaque réception et envoie respectivement
-    esp_now_register_recv_cb(OnDataRecv);
-    esp_now_register_send_cb(OnDataSent);
-
-    // Ajout du pair distant (nécessaire pour pouvoir lui envoyer des données)
-    memcpy(peerInfo.peer_addr, peerMAC, 6);
-    peerInfo.channel = 0;
-    peerInfo.encrypt = false;
-
-    // Enregistrement du pair sur la comm ESP NOW
-    if (esp_now_add_peer(&peerInfo) != ESP_OK) {
-        Serial.println("Échec ajout du pair");
-        return;
-    }
+    // Mode station + ESP-NOW + callbacks + ajout du pair (voir fonctions.cpp)
+    if (!init_espnow()) return;
 #pragma endregion
 
 #pragma region init pin capteurs
-    // Ultrason Gauche
+    // Ultrason 1
     pinMode(TRIG1, OUTPUT);
     pinMode(ECHO1, INPUT);
 
-    // Ultrason Droite
+    // Ultrason 2
     pinMode(TRIG2, OUTPUT);
     pinMode(ECHO2, INPUT);
 
@@ -102,6 +83,10 @@ void setup() {
     mot_d.attach(MOT_D);
 
     // Aspirateur
+    // Enable (fil jaune) relié en permanence au 3.3V, PWM (fil bleu) sur GPIO 27
+    //vent_pwm.attachPin(VENT_PWM, VENT_FREQ, VENT_RES);
+    //vent_pwm.write(0);          // arrêt
+    //vent_set_us(0); // Ventilateur éteint au départ
     pinMode(VENT_PWM, OUTPUT);
 
 #pragma endregion
@@ -121,30 +106,20 @@ void loop() {
     }
 
     if (GO_TO_STEP == drone_state){
-        // Activer moteurs
-        // if (dist_ir < 5){
-        //      Mot_d = 100
-        //      Mot_g = -100
-        //      Voir temps nécessaire pour faire un quart de tour}
-        // drone_state = CLEANING 
-        // Désactiver moteurs     
+        // dist_ir = ir_mes(IR);
+        // if (dist_ir > 5){
+        //     dist_ir = ir_mes(IR);
+        //     forward();
+        // }
+        // else {
+        //     turn_90_degrees_left();
+        //     drone_state = CLEANING;
+        // }     
     }
 
     if (CLEANING == drone_state){
-        // i = 0
-        // Activer moteurs
-        // Activer ventilateur
-        // if (dist_ir < 5){
-        //      Mot_d = 100
-        //      Mot_g = -100
-        //      Voir temps nécessaire pour faire un demi de tour}
-        // i = 1 
-        // if (dist_ir < 5){
-        //      Mot_d = 100
-        //      Mot_g = -100
-        //      Voir temps nécessaire pour faire un demi de tour}
-        // drone_state = SEARCHING
-        // Désactiver ventilateur
+        // On va essayer de se déplacer en gardant une distance constante par rapport au mur avec les capteurs
+        // cleaning_sequence("right");
     }
 
     if (SEARCHING == drone_state){
@@ -176,8 +151,8 @@ void loop() {
 
 #pragma region test ultrason
     // Test capteur ultrason
-    us_mes(TRIG1, ECHO1);
-    us_mes(TRIG2, ECHO2);
+    //us_mes(TRIG1, ECHO1);
+    //us_mes(TRIG2, ECHO2);
     delay(1000);
 #pragma endregion
 
@@ -189,13 +164,22 @@ void loop() {
 
 #pragma region test moteurs
     // Test moteurs
-    //mot_g.writeMicroseconds(1000);
-    //mot_d.writeMicroseconds(1000);
-    //delay(1000);
-    //mot_g.writeMicroseconds(1500);
+    turn_right();    // à 21 on a mot g un peu plus fort et à 22 on a mot d un peu plus fort :)
+    delay(1000);
+    stop_motors();
     //mot_d.writeMicroseconds(1500);
-    //delay(1000);
+    delay(1000); 
     //mot_g.writeMicroseconds(2000);
     //mot_d.writeMicroseconds(2000);
+#pragma endregion
+
+#pragma region test ventilateur
+    // Test ventilateur
+    //vent_pwm.write(0);          // arrêt
+    //digitalWrite(VENT_PWM, LOW);
+    //delay(2000);    
+    //digitalWrite(VENT_PWM, HIGH);
+    //vent_pwm.write(65000);        // valeur de la fiche de test
+    //delay(3000);
 #pragma endregion
 }

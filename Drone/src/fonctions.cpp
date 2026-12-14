@@ -22,6 +22,32 @@ void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
   Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Succès" : "Échec");
 }
 
+// Initialise le Wi-Fi en mode station
+bool espnow_actif = false;  // vrai quand ESP-NOW est initialisé
+
+bool init_espnow() {
+  WiFi.mode(WIFI_STA);
+  if (esp_now_init() != ESP_OK) {
+    Serial.println("Erreur init ESP-NOW");
+    return false;
+  }
+  // Initialise "OnDataRecv" et "OnDataSent" comme fonction d'appel à chaque réception et envoi
+  espnow_actif = true;
+  esp_now_register_recv_cb(OnDataRecv);
+  esp_now_register_send_cb(OnDataSent);
+
+  // Ajout du pair distant (remis à zéro à chaque appel)
+  esp_now_peer_info_t peerInfo = {};
+  memcpy(peerInfo.peer_addr, peerMAC, 6);
+  peerInfo.channel = 0;
+  peerInfo.encrypt = false;
+  if (esp_now_add_peer(&peerInfo) != ESP_OK) {
+    Serial.println("Échec ajout du pair");
+    return false;
+  }
+  return true;
+}
+
 long duration;
 float distance;
 
@@ -53,8 +79,21 @@ float volt_ir;
 float dist_ir;
 
 float ir_mes(int IR){
-  volt_ir = analogRead(IR)*3.3/4092;
-  dist_ir = 3.8868 * std::pow(volt_ir,4) - 31.349 * std::pow(volt_ir,3) + 91.88 * std::pow(volt_ir,2) - 119.89 * volt_ir + 67.636;
+  // Le pin IR est sur l'ADC2, inutilisable quand le Wi-Fi tourne : on le coupe le temps de la mesure
+  // Seulement si ESP-NOW tourne : esp_now_deinit() sans init préalable fait planter l'ESP
+  bool wifi_etait_actif = espnow_actif;
+  if (wifi_etait_actif) {
+    esp_now_deinit();       // arrête ESP-NOW (efface aussi le pair et les callbacks)
+    WiFi.mode(WIFI_OFF);    // libère l'ADC2
+    espnow_actif = false;
+  }
+
+  volt_ir = analogRead(IR)*3.3/4095;
+
+  if (wifi_etait_actif) {
+    init_espnow();          // relance le Wi-Fi, ESP-NOW et le pair
+  }
+  dist_ir = (3.8868 * std::pow(volt_ir,4) - 31.349 * std::pow(volt_ir,3) + 91.88 * std::pow(volt_ir,2) - 119.89 * volt_ir + 67.636)*0.5;
   Serial.print("Distance capteur IR pin ");
   Serial.print(IR);
   Serial.print(" : ");
@@ -64,12 +103,6 @@ float ir_mes(int IR){
 }
 
 float wall_dist;
-int TRIG1;
-int ECHO1;
-int TRIG2;    
-int ECHO2;
-Servo mot_g;
-Servo mot_d;
 
 void cleaning_sequence(String wall_side){
   // On va essayer de se déplacer en gardant une distance constante par rapport au mur avec les capteurs
@@ -77,26 +110,90 @@ void cleaning_sequence(String wall_side){
     wall_dist = us_mes(TRIG1, ECHO1);
     if (wall_dist < 5){
       // On est à côté du mur, on peut avancer tout droit
-      mot_g.writeMicroseconds(2000);
-      mot_d.writeMicroseconds(2000);
+      forward();
     }
     else if (wall_dist > 15){
       // On est trop loin du mur, on va tourner à droite
-      mot_g.writeMicroseconds(2000);
-      mot_d.writeMicroseconds(1000);
+      turn_right();
     }
   }
   if (wall_side == "left"){
     wall_dist = us_mes(TRIG2, ECHO2);
     if (wall_dist < 5){
       // On est à côté du mur, on peut avancer tout droit
-      mot_g.writeMicroseconds(2000);
-      mot_d.writeMicroseconds(2000);
+      forward();
     }
     else if (wall_dist > 15){
       // On est trop loin du mur, on va tourner à gauche
-      mot_g.writeMicroseconds(1000);
-      mot_d.writeMicroseconds(2000);
+      turn_left();
     }
   }
 }
+
+bool detect_end_of_steps(){
+
+  
+}
+
+#pragma region fonctions moteurs
+
+int init_val_mot_g = 1480; // Valeur pour rotation nulle
+int init_val_mot_d = 1500; // Valeur pour rotation nulle
+double mot_cmd_gen = 100;
+double mot_cmd_g = mot_cmd_gen; 
+double mot_cmd_d = mot_cmd_gen + 21; //* 0.586756/0.623461; // rapport décalage des vitesses
+
+void forward(){
+  // Dévie un peu à droite normalement
+  mot_g.writeMicroseconds(init_val_mot_g + mot_cmd_gen);
+  mot_d.writeMicroseconds(init_val_mot_d - mot_cmd_d + 4);
+}
+
+void turn_right(){
+  // Tourne à droite
+  mot_g.writeMicroseconds(init_val_mot_g + mot_cmd_gen + 80);
+  mot_d.writeMicroseconds(init_val_mot_d - mot_cmd_d + 10);
+}
+
+void turn_left(){
+  // Tourne à gauche
+  mot_g.writeMicroseconds(init_val_mot_g + mot_cmd_gen - 10);
+  mot_d.writeMicroseconds(init_val_mot_d - mot_cmd_d- 40);
+}
+
+void backward(){
+  // Dévie un peu à gauche normalement
+  mot_g.writeMicroseconds(init_val_mot_g - mot_cmd_gen);
+  mot_d.writeMicroseconds(init_val_mot_d + mot_cmd_d);
+}
+
+void stop_motors(){
+  mot_g.writeMicroseconds(init_val_mot_g);
+  mot_d.writeMicroseconds(init_val_mot_d);
+}
+
+void turn_around(){
+  // Tourne sur place à gauche
+  mot_g.writeMicroseconds(init_val_mot_g - mot_cmd_gen);
+  mot_d.writeMicroseconds(init_val_mot_d - mot_cmd_d);
+  delay(3350); // Temps nécessaire pour faire un demi-tour
+  stop_motors();
+}
+
+void turn_90_degrees_right(){
+  // Tourne sur place à droite
+  mot_g.writeMicroseconds(init_val_mot_g + mot_cmd_gen);
+  mot_d.writeMicroseconds(init_val_mot_d + mot_cmd_d);
+  delay(1700); // Temps nécessaire pour faire un quart de tour
+  stop_motors();
+}
+
+void turn_90_degrees_left(){
+  // Tourne sur place à gauche
+  mot_g.writeMicroseconds(init_val_mot_g - mot_cmd_gen);
+  mot_d.writeMicroseconds(init_val_mot_d - mot_cmd_d);
+  delay(1700); // Temps nécessaire pour faire un quart de tour
+  stop_motors();
+}
+
+#pragma endregion
