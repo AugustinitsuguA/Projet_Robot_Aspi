@@ -219,7 +219,7 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
       //envoie_donnees(client, 0, 0);
 
       // avance jusqu'à être au niveau de la marche pour déployer le drone
-      delay(2700);
+      delay(2600);
       moteur(30 ,30);
       if (plateforme(client, servo_platforme,vitesse_descente,delai_descente)) return;
 
