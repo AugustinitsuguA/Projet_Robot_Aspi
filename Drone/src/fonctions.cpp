@@ -67,11 +67,6 @@ float us_mes(int TRIG, int ECHO){
     // Calcul de la distance en cm
     distance = duration * 0.0343 / 2;
 
-    Serial.print("Distance capteur US pin ");
-    Serial.print(TRIG);
-    Serial.print(" : ");
-    Serial.print(distance);
-    Serial.println(" cm");
     return distance;
 }
 
@@ -94,11 +89,6 @@ float ir_mes(int IR){
     init_espnow();          // relance le Wi-Fi, ESP-NOW et le pair
   }
   dist_ir = (3.8868 * std::pow(volt_ir,4) - 31.349 * std::pow(volt_ir,3) + 91.88 * std::pow(volt_ir,2) - 119.89 * volt_ir + 67.636)*0.5;
-  Serial.print("Distance capteur IR pin ");
-  Serial.print(IR);
-  Serial.print(" : ");
-  Serial.print(dist_ir);
-  Serial.println(" cm");
   return dist_ir;
 }
 
@@ -107,32 +97,39 @@ float wall_dist;
 void cleaning_sequence(String wall_side){
   // On va essayer de se déplacer en gardant une distance constante par rapport au mur avec les capteurs
   if (wall_side == "right"){
-    wall_dist = us_mes(TRIG1, ECHO1);
-    if (wall_dist < 5){
+    wall_dist = us_mes(TRIG2, ECHO2);
+    if (wall_dist < 3){
       // On est à côté du mur, on peut avancer tout droit
       forward();
     }
-    else if (wall_dist > 15){
+    else if (wall_dist > 10){
       // On est trop loin du mur, on va tourner à droite
       turn_right();
     }
   }
   if (wall_side == "left"){
-    wall_dist = us_mes(TRIG2, ECHO2);
-    if (wall_dist < 5){
+    wall_dist = us_mes(TRIG1, ECHO1);
+    if (wall_dist < 3){
       // On est à côté du mur, on peut avancer tout droit
       forward();
     }
-    else if (wall_dist > 15){
+    else if (wall_dist > 10){
       // On est trop loin du mur, on va tourner à gauche
       turn_left();
     }
   }
 }
 
-bool detect_end_of_steps(){
-
-  
+bool detect_end_of_steps(float dist_ir){
+  if (ir_mes(35) < dist_ir){
+    // On est arrivé au bout de l'escalier
+    //stop_motors();
+    
+    return true;
+  }
+  else {
+    return false;
+  }
 }
 
 #pragma region fonctions moteurs

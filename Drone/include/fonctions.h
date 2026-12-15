@@ -27,6 +27,7 @@ extern float volt_ir;
 extern float dist_ir;
 extern Servo mot_g;   // définis dans main.cpp
 extern Servo mot_d;
+extern float dist_ir;
 
 extern bool espnow_actif;
 bool init_espnow();
@@ -35,6 +36,7 @@ void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status);
 float us_mes(int TRIG, int ECHO);
 float ir_mes(int IR);
 void cleaning_sequence(String wall_side);
+bool detect_end_of_steps(float dist_ir);
 void forward();
 void turn_left();
 void turn_right();

@@ -20,23 +20,33 @@
         WAITING
     };
 
+    // Enum de la partie nettoyage
+    enum CleaningState {
+        LEFT_1,
+        TURN_180_1,
+        RIGHT_1,
+        TURN_180_2,
+        LEFT_2,
+        STOP
+    };
+
 
     // Broches capteurs ultrason (TRIG1/ECHO1/TRIG2/ECHO2) : définies dans fonctions.h
 
     // Affectation broche IR
-    #define IR 13  // ADC2 : le Wi-Fi est coupé pendant chaque mesure (voir ir_mes)
+    #define IR 35  // ADC2 : le Wi-Fi est coupé pendant chaque mesure (voir ir_mes)
 
     // Affectation broche Pression
-    #define PRES 35
+    #define PRES 13
 
     // Affectation broche Moteurs
-    #define MOT_G 23
-    #define MOT_D 22
+    #define MOT_G 22
+    #define MOT_D 23
     Servo mot_g;
     Servo mot_d;
 
     // Affecation broche ventilateur
-    #define VENT_PWM 14  // GPIO 34-39 = entrée seulement sur ESP32
+    #define VENT_PWM 13  // GPIO 34-39 = entrée seulement sur ESP32
     //ESP32PWM vent_pwm;
 
     // Paramètres moteur aspiration SS-2230002647 (voir fiche technique)
@@ -46,6 +56,8 @@
 
     // Variable de machine à état
     State drone_state = INIT;
+
+    CleaningState cleaning_state = LEFT_1;
 #pragma endregion
 
 
@@ -95,6 +107,10 @@ void setup() {
 
 void loop() {
 
+backward();
+//drone_state = CLEANING; // Pour test, on passe directement à l'état CLEANING
+cleaning_state = STOP;
+
 #pragma region machine à état
     if (INIT == drone_state) {
 
@@ -119,7 +135,48 @@ void loop() {
 
     if (CLEANING == drone_state){
         // On va essayer de se déplacer en gardant une distance constante par rapport au mur avec les capteurs
-        // cleaning_sequence("right");
+        if (cleaning_state == LEFT_1){
+            printf("Cleaning state : LEFT_1\n");
+            cleaning_sequence("left");
+            //digitalWrite(VENT_PWM, HIGH);
+            if (detect_end_of_steps(10.0) == true){
+                cleaning_state = TURN_180_1;
+                digitalWrite(VENT_PWM, LOW);
+            }
+        }
+        else if (cleaning_state == TURN_180_1){
+            printf("Cleaning state : TURN_180_1\n");
+            turn_90_degrees_right();
+            turn_90_degrees_right();
+            //delay(2700);
+            cleaning_state = RIGHT_1;
+            delay(2000);
+        }
+        else if (cleaning_state == RIGHT_1){
+            printf("Cleaning state : RIGHT_1\n");
+            cleaning_sequence("right");
+            if (detect_end_of_steps(5.0) == true){
+                cleaning_state = TURN_180_2;
+            }
+        }
+        else if (cleaning_state == TURN_180_2){
+            printf("Cleaning state : TURN_180_2\n");
+            turn_around();
+            //delay(2700);
+            cleaning_state = LEFT_2;
+        }
+        else if (cleaning_state == LEFT_2){
+            printf("Cleaning state : LEFT_2\n");
+            cleaning_sequence("left");
+            if (detect_end_of_steps(30.0) == true){
+                cleaning_state = STOP;
+                stop_motors();
+            }
+        }
+        else if (cleaning_state == STOP){
+            printf("Cleaning state : STOP\n");
+            stop_motors();    
+        }
     }
 
     if (SEARCHING == drone_state){
@@ -151,9 +208,10 @@ void loop() {
 
 #pragma region test ultrason
     // Test capteur ultrason
-    //us_mes(TRIG1, ECHO1);
-    //us_mes(TRIG2, ECHO2);
-    delay(1000);
+    //printf("Distance ultrason Gauche : %.2f cm\n", us_mes(TRIG1, ECHO1));
+    //printf("Distance ultrason Droite : %.2f cm\n", us_mes(TRIG2, ECHO2));    
+    //printf("Distance IR : %.2f cm\n", ir_mes(IR));
+    //delay(1000);
 #pragma endregion
 
 #pragma region test capteur ir
@@ -164,11 +222,11 @@ void loop() {
 
 #pragma region test moteurs
     // Test moteurs
-    turn_right();    // à 21 on a mot g un peu plus fort et à 22 on a mot d un peu plus fort :)
-    delay(1000);
-    stop_motors();
+    //turn_right();    // à 21 on a mot g un peu plus fort et à 22 on a mot d un peu plus fort :)
+    //delay(1000);
+    //stop_motors();
     //mot_d.writeMicroseconds(1500);
-    delay(1000); 
+    //delay(1000); 
     //mot_g.writeMicroseconds(2000);
     //mot_d.writeMicroseconds(2000);
 #pragma endregion
