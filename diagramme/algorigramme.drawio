@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="Page-1" id="hSEO23cBoO-CVVMctCnX">
-        <mxGraphModel dx="2772" dy="786" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1217" dy="188" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -59,12 +59,12 @@
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-15" connectable="0" parent="4j4ATMddArKhsB1g-8PH-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="non" vertex="1">
                     <mxGeometry relative="1" x="0.2691" y="1" as="geometry">
-                        <mxPoint x="41" y="-1" as="offset"/>
+                        <mxPoint x="62" y="9" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-80" connectable="0" parent="4j4ATMddArKhsB1g-8PH-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="oui" vertex="1">
                     <mxGeometry relative="1" x="-0.2852" as="geometry">
-                        <mxPoint as="offset"/>
+                        <mxPoint x="10" y="-14" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-9" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Un message est reçu?" vertex="1">
@@ -90,7 +90,7 @@
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-21" connectable="0" parent="4j4ATMddArKhsB1g-8PH-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="oui" vertex="1">
                     <mxGeometry relative="1" x="-0.2433" as="geometry">
-                        <mxPoint as="offset"/>
+                        <mxPoint x="-10" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-19" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Un message est reçu?" vertex="1">
@@ -121,7 +121,7 @@
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-32" connectable="0" parent="4j4ATMddArKhsB1g-8PH-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=18;" value="&lt;font style=&quot;color: rgb(255, 102, 102);&quot;&gt;ICM&lt;/font&gt;" vertex="1">
                     <mxGeometry relative="1" x="-0.0455" as="geometry">
-                        <mxPoint x="-5" as="offset"/>
+                        <mxPoint x="-5" y="-20" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-33" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="4j4ATMddArKhsB1g-8PH-31">
@@ -136,7 +136,7 @@
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-38" connectable="0" parent="4j4ATMddArKhsB1g-8PH-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=18;fontColor=#FF6666;" value="ETAT" vertex="1">
                     <mxGeometry relative="1" x="0.0111" y="1" as="geometry">
-                        <mxPoint x="-59" as="offset"/>
+                        <mxPoint x="-36" y="-19" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-27" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Le type est :" vertex="1">
@@ -189,7 +189,7 @@
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-81" connectable="0" parent="4j4ATMddArKhsB1g-8PH-71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="oui" vertex="1">
                     <mxGeometry relative="1" x="0.0892" y="1" as="geometry">
-                        <mxPoint as="offset"/>
+                        <mxPoint x="9" as="offset"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-55" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Un message est reçu?" vertex="1">
@@ -268,6 +268,272 @@
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="4j4ATMddArKhsB1g-8PH-79" edge="1" parent="1" source="4j4ATMddArKhsB1g-8PH-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="4j4ATMddArKhsB1g-8PH-73">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="" vertex="1">
+                    <mxGeometry height="130" width="240" x="2780" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="" vertex="1">
+                    <mxGeometry height="160" width="550" x="2110" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-3" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-7">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="2580" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-4" connectable="0" parent="VXNcK7R710evdwhXZre7-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="oui" vertex="1">
+                    <mxGeometry relative="1" x="-0.1984" y="-1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-5" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="A button is clicked" vertex="1">
+                    <mxGeometry height="60" width="140" x="2510" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-6" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-9">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="2580" y="550" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-7" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;ol&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Ouverture du popup&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;L&#39;utilisatuer renseigne les valeurs des paramètres nécessaire à l&#39;action choisie&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Il valide pour lancer l&#39;action&lt;/li&gt;&lt;/ol&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="100" width="240" x="2460" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-8" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="VXNcK7R710evdwhXZre7-14">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="2770" y="430" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-9" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Le PC envoie au robot monte-escalier le message correspondant à l&#39;action choisie sous la forme&lt;div&gt;&lt;b style=&quot;color: rgb(255, 102, 102);&quot;&gt;type&lt;/b&gt;;&lt;span style=&quot;color: rgb(151, 208, 119);&quot;&gt;param1&lt;/span&gt;;&lt;span style=&quot;color: rgb(151, 208, 119);&quot;&gt;param2&lt;/span&gt;;&lt;span style=&quot;color: rgb(151, 208, 119);&quot;&gt;param3&lt;/span&gt;...&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="100" width="200" x="2480" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-10" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-34">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2890" y="690"/>
+                            <mxPoint x="3065" y="690"/>
+                        </Array>
+                        <mxPoint x="2840" y="680" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-11" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-17">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2890" y="690"/>
+                            <mxPoint x="2730" y="690"/>
+                        </Array>
+                        <mxPoint x="2730" y="740" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-12" connectable="0" parent="VXNcK7R710evdwhXZre7-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=18;" value="NO" vertex="1">
+                    <mxGeometry relative="1" x="0.2691" y="1" as="geometry">
+                        <mxPoint x="62" y="9" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-13" connectable="0" parent="VXNcK7R710evdwhXZre7-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=17;" value="yes" vertex="1">
+                    <mxGeometry relative="1" x="-0.2852" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-14" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;A message is received&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="60" width="140" x="2820" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-15" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-24">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="2730" y="891.6666666666665" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-16" connectable="0" parent="VXNcK7R710evdwhXZre7-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="oui" vertex="1">
+                    <mxGeometry relative="1" x="-0.4127" y="2" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-17" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="plus de 50 ms se sont écoulées sans message reçu?" vertex="1">
+                    <mxGeometry height="60" width="180" x="2640" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-18" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-22">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="2210" y="420" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-19" connectable="0" parent="VXNcK7R710evdwhXZre7-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="YES" vertex="1">
+                    <mxGeometry relative="1" x="-0.2433" as="geometry">
+                        <mxPoint x="-10" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-20" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="A message is received" vertex="1">
+                    <mxGeometry height="60" width="140" x="2140" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-21" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-29">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-22" parent="1" style="whiteSpace=wrap;html=1;align=left;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;ol&gt;&lt;li&gt;traitemennt du message en décomposant son contenu&lt;/li&gt;&lt;li&gt;Lecture du type de message&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+                    <mxGeometry height="60" width="290" x="2065" y="395" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-23" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 8;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="VXNcK7R710evdwhXZre7-20">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2440" y="900"/>
+                            <mxPoint x="2440" y="360"/>
+                            <mxPoint x="2245" y="360"/>
+                        </Array>
+                        <mxPoint x="2470" y="940" as="sourcePoint"/>
+                        <mxPoint x="2350" y="360" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-24" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Le robot envoie au PC le message comportant la vitesse angulaire selon Y sous la forme :&amp;nbsp;&lt;div&gt;&lt;b style=&quot;color: rgb(255, 102, 102);&quot;&gt;ICM&lt;/b&gt;;&lt;font color=&quot;#97d077&quot;&gt;valeaur_de_gyroY&lt;/font&gt;;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="80" width="240" x="2610" y="860" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-25" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-30">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-26" connectable="0" parent="VXNcK7R710evdwhXZre7-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=18;" value="&lt;font style=&quot;color: rgb(255, 102, 102);&quot;&gt;ICM&lt;/font&gt;" vertex="1">
+                    <mxGeometry relative="1" x="-0.0455" as="geometry">
+                        <mxPoint x="-5" y="-20" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-27" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-32">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2130" y="570"/>
+                            <mxPoint x="2270" y="570"/>
+                        </Array>
+                        <mxPoint x="2130" y="549.9999999999998" as="sourcePoint"/>
+                        <mxPoint x="2310" y="664.9999999999998" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-28" connectable="0" parent="VXNcK7R710evdwhXZre7-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=18;fontColor=#FF6666;" value="ETAT" vertex="1">
+                    <mxGeometry relative="1" x="0.0111" y="1" as="geometry">
+                        <mxPoint x="-36" y="-19" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-29" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Le type est :" vertex="1">
+                    <mxGeometry height="30" width="120" x="2070" y="490" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-30" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mise à jour du graphique affichant la vitesse angulaire selon Y. Le graphique affiche les 100 dernières valeurs." vertex="1">
+                    <mxGeometry height="70" width="230" x="1790" y="620" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-31" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-49" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-32" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mise à jour des labels affichant les données" vertex="1">
+                    <mxGeometry height="40" width="200" x="2170" y="600" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-33" connectable="0" parent="1" style="group" value="" vertex="1">
+                    <mxGeometry height="190" width="290" x="2920" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-34" parent="VXNcK7R710evdwhXZre7-33" style="whiteSpace=wrap;html=1;align=left;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;ol&gt;&lt;li&gt;traitemennt du message en décomposant son contenu&lt;/li&gt;&lt;li&gt;Lecture du type de message&lt;/li&gt;&lt;li&gt;En fonction de l&#39;action lue, le programme appelle la fonction correspondante.&amp;nbsp;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+                    <mxGeometry height="90" width="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-35" parent="VXNcK7R710evdwhXZre7-33" style="whiteSpace=wrap;html=1;" value="moteur" vertex="1">
+                    <mxGeometry height="20" width="290" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-36" parent="VXNcK7R710evdwhXZre7-33" style="whiteSpace=wrap;html=1;" value="monte" vertex="1">
+                    <mxGeometry height="20" width="290" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-37" parent="VXNcK7R710evdwhXZre7-33" style="whiteSpace=wrap;html=1;" value="plateforme" vertex="1">
+                    <mxGeometry height="20" width="290" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-38" parent="VXNcK7R710evdwhXZre7-33" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="20" width="290" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-39" parent="VXNcK7R710evdwhXZre7-33" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="20" width="290" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-40" edge="1" parent="VXNcK7R710evdwhXZre7-33" source="VXNcK7R710evdwhXZre7-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="VXNcK7R710evdwhXZre7-34">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="climbing stairs robot" vertex="1">
+                    <mxGeometry height="30" width="140" x="2820" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-42" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="PC" vertex="1">
+                    <mxGeometry height="30" width="140" x="2320" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="" vertex="1">
+                    <mxGeometry height="130" width="240" x="3260" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-44" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-54">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-45" connectable="0" parent="VXNcK7R710evdwhXZre7-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=18;" value="yes" vertex="1">
+                    <mxGeometry relative="1" x="0.0892" y="1" as="geometry">
+                        <mxPoint x="9" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-46" parent="1" style="whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;A message is received&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="60" width="140" x="3300" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-47" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Drone" vertex="1">
+                    <mxGeometry height="30" width="140" x="3300" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-48" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-52" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-49" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="En fonction d&#39;où est le robot dans le programme, le script contenant l&#39;interface gère donne l&#39;ordre aux robots de réaliser l&#39;action qui suit" vertex="1">
+                    <mxGeometry height="70" width="230" x="2155" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-50" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" target="VXNcK7R710evdwhXZre7-14">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2560" y="830"/>
+                            <mxPoint x="2560" y="670"/>
+                            <mxPoint x="2855.06" y="670"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-51" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" target="VXNcK7R710evdwhXZre7-46">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2560" y="830"/>
+                            <mxPoint x="2560" y="670"/>
+                            <mxPoint x="3335.06" y="670"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-52" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Le PC envoie au robot monte-escalier le message correspondant à l&#39;action choisie sous la forme&lt;div&gt;&lt;b style=&quot;color: rgb(255, 102, 102);&quot;&gt;type&lt;/b&gt;;&lt;span style=&quot;color: rgb(151, 208, 119);&quot;&gt;param1&lt;/span&gt;;&lt;span style=&quot;color: rgb(151, 208, 119);&quot;&gt;param2&lt;/span&gt;;&lt;span style=&quot;color: rgb(151, 208, 119);&quot;&gt;param3&lt;/span&gt;...&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="100" width="200" x="2170" y="780" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-53" connectable="0" parent="1" style="group" value="" vertex="1">
+                    <mxGeometry height="190" width="290" x="3225" y="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-54" parent="VXNcK7R710evdwhXZre7-53" style="whiteSpace=wrap;html=1;align=left;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;ol&gt;&lt;li&gt;traitemennt du message en décomposant son contenu&lt;/li&gt;&lt;li&gt;Lecture du type de message&lt;/li&gt;&lt;li&gt;En fonction de l&#39;action lue, le programme appelle la fonction correspondante.&amp;nbsp;&lt;/li&gt;&lt;/ol&gt;" vertex="1">
+                    <mxGeometry height="90" width="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-55" parent="VXNcK7R710evdwhXZre7-53" style="whiteSpace=wrap;html=1;" value="nettoie" vertex="1">
+                    <mxGeometry height="20" width="290" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-56" parent="VXNcK7R710evdwhXZre7-53" style="whiteSpace=wrap;html=1;" value="détecte plateforme" vertex="1">
+                    <mxGeometry height="20" width="290" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-57" parent="VXNcK7R710evdwhXZre7-53" style="whiteSpace=wrap;html=1;" value="sortir plateforme" vertex="1">
+                    <mxGeometry height="20" width="290" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-58" parent="VXNcK7R710evdwhXZre7-53" style="whiteSpace=wrap;html=1;" value="rentrer plateforme" vertex="1">
+                    <mxGeometry height="20" width="290" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-59" parent="VXNcK7R710evdwhXZre7-53" style="whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="20" width="290" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-60" edge="1" parent="VXNcK7R710evdwhXZre7-53" source="VXNcK7R710evdwhXZre7-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="VXNcK7R710evdwhXZre7-54">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-61" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" target="VXNcK7R710evdwhXZre7-20">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="2440" y="1035"/>
+                            <mxPoint x="2440" y="360"/>
+                            <mxPoint x="2245" y="360"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-62" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Le robot envoie au PC l&#39;état dans lequel il est (action qui vient de réaliser) :&amp;nbsp;&lt;div&gt;&lt;b style=&quot;color: rgb(255, 102, 102);&quot;&gt;ETAT&lt;/b&gt;;RME;&lt;font color=&quot;#97d077&quot;&gt;etat&lt;/font&gt;;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="70" width="240" x="2945" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-63" parent="1" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Le robot envoie au PC l&#39;état dans lequel il est (action qui vient de réaliser) :&amp;nbsp;&lt;div&gt;&lt;b style=&quot;color: rgb(255, 102, 102);&quot;&gt;ETAT&lt;/b&gt;;DRONE;&lt;font color=&quot;#97d077&quot;&gt;etat&lt;/font&gt;;&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="70" width="240" x="3250" y="1000" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-64" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startSize=11;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-63" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="VXNcK7R710evdwhXZre7-65" edge="1" parent="1" source="VXNcK7R710evdwhXZre7-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" target="VXNcK7R710evdwhXZre7-62">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>

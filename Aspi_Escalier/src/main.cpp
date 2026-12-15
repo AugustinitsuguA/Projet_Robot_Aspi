@@ -23,8 +23,9 @@ WiFiServer server(1234);   // serveur TCP
 #define SDA 5
 
 // pin capteur ultrason
-#define TRIG_PIN 8
-#define ECHO_PIN 18
+// #define TRIG_PIN 8
+// #define ECHO_PIN 18
+
 
 // test pour pour savoir 
 
@@ -54,11 +55,6 @@ int nb_marche = 0;
 
 
 
-
-
-
-
-
 // l'interface py envoit des valeurs à l'esp32 via WIFI
 // en fonction du premier mot reçu, l'esp effectue une action ou donne des infos au gui
 WiFiClient client;
@@ -72,12 +68,6 @@ unsigned long dernier_envoi = 0;
 
 #define PIN_COURANT 1
 
-
-/*
-différents états du robot : 
-
-
-*/
 
 void setup() {
   Serial.begin(115200);
@@ -210,8 +200,8 @@ void setup() {
   }
   Serial.println();
 
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
+  // pinMode(TRIG_PIN, OUTPUT);
+  // pinMode(ECHO_PIN, INPUT);
 }
 
 
@@ -219,8 +209,6 @@ void setup() {
 
   void loop() {
 
-
-  
 
     if (!client || !client.connected()) {
       client = server.available();   
@@ -280,7 +268,14 @@ void setup() {
         int pos2 = msg.indexOf(";",pos1+1);
         
         int chaine1 = msg.substring(pos1+1,pos2).toInt();
-        tourne(client, chaine1, accel , gyro , temp , mag);
+        // direction : "G" ou "D" (gauche par defaut si absente)
+        char direction = 'G';
+        if (pos2 != -1) {
+          String dir = msg.substring(pos2+1);
+          dir.trim();
+          if (dir.startsWith("D")) direction = 'D';
+        }
+        tourne(client, chaine1, direction, accel , gyro , temp , mag);
       }
 
       if (msg.substring(0,16) == "platforme_monter") {
@@ -372,10 +367,11 @@ void setup() {
     }
 
     if (millis() - dernier_envoi > 50) {
-      envoyer_icm(client);              
+      envoyer_icm(client);       
+            
       dernier_envoi = millis();
     }
 
-    delay(5);
+    delay(2);
 
   }

@@ -3,7 +3,7 @@ from os import link
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget,QSlider,
     QHBoxLayout, QVBoxLayout, QPushButton,QGridLayout,
-    QGraphicsView, QGraphicsScene, QLineEdit,QLabel
+    QGraphicsView, QGraphicsScene, QLineEdit,QLabel, QComboBox
 )
 import socket
 
@@ -150,17 +150,24 @@ class Popup_tourne(QWidget):
         self.setWindowTitle("Tourner")
         layout = QVBoxLayout()
         self.txtdonee = QLabel("nombre de tours de roue :")
-        self.donnee = QLineEdit()  
+        self.donnee = QLineEdit()
+        self.txt_dir = QLabel("direction :")
+        self.dir = QComboBox()
+        self.dir.addItem("Gauche", "G")
+        self.dir.addItem("Droite", "D")
         self.button = QPushButton("Valider")
         self.button.clicked.connect(self.lancer_tourne)
         layout.addWidget(self.txtdonee)
         layout.addWidget(self.donnee)
+        layout.addWidget(self.txt_dir)
+        layout.addWidget(self.dir)
         layout.addWidget(self.button)
         self.setLayout(layout)
 
     def lancer_tourne(self):
         nbTour = self.donnee.text()
-        self.link.write(f"tourne;{nbTour}\n".encode())
+        direction = self.dir.currentData()   # "G" ou "D"
+        self.link.write(f"tourne;{nbTour};{direction}\n".encode())
 
 class Popup_avance_controlee(QWidget):
     def __init__(self, link):

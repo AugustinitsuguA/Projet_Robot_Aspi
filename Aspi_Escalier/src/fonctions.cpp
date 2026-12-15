@@ -15,6 +15,17 @@
 #define TRIG_PIN 3
 #define ECHO_PIN 18
 
+#define PIN_COURANT 1
+
+float plot_gy1 = 0;
+float plot_gy2 = 0;
+float plot_gy3 = 0;
+float plot_gy4 = 0;
+float plot_gy5 = 0;
+float plot_gy6 = 0;
+float plot_gy7 = 0;
+unsigned int plot_nb_mesures = 0;
+
 // Adresse MAC du récepteur (à remplacer)
 uint8_t receiverMac[] = {0x00, 0x70, 0x07, 0x2D, 0x24, 0x9C};
 
@@ -210,11 +221,30 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
       // avance jusqu'à être au niveau de la marche pour déployer le drone
       delay(2700);
       moteur(30 ,30);
-      plateforme(client, servo_platforme,vitesse_descente,delai_descente);
-      delay(5000);
-      // attendre ordre drone
-      plateforme(client, servo_platforme,vitesse_monter,delai_monter);
-      delay(3000);
+      if (plateforme(client, servo_platforme,vitesse_descente,delai_descente)) return;
+
+      for (int i = 0; i < 5000/50; i++){
+        if (arret(client)) {
+          moteur(0,0);
+          return;
+        }
+        delay(50);
+      }
+      
+/*
+      while (donneesRecues.msg != "DRN_RG") {
+        // attendre ordre drone
+        
+        delay(3000);
+      }
+*/
+      if (plateforme(client, servo_platforme,vitesse_monter,delai_monter)) return;
+
+      // reinitialiser l'historique du gyro (valeurs d'avant la pause)
+      gya4 = -0.2;
+      gya3 = -0.2;
+      gya2 = -0.2;
+      gya1 = -0.2;
     }
 
     if (arret(client)) {
@@ -229,27 +259,25 @@ void monte(WiFiClient &client,int taille_esc, int vitesse, sensors_event_t &acce
 
   /*
   delay(4000);
-  tourne(client, 2, accel, gyro, temp, mag);
+  tourne(client, 2, 'G', accel, gyro, temp, mag);
   */
   moteur(40,40);
   envoyerDonnees("ARRET");
 }
 
-// fait bouger la plateforme à une certaine vitesse pendant un certain temps
-void plateforme(WiFiClient &client, Servo &servo_platforme, int vitesse, int temps){
-  Serial.println("plateforme");
-  Serial.print(vitesse);
-  for (int i = 0; i<temps/50; i++){
+// fait bouger la plateforme ; renvoie 1 si un stop a été reçu, 0 sinon
+int plateforme(WiFiClient &client, Servo &servo_platforme, int vitesse, int temps){
+  for (int i = 0; i < temps/20; i++){
     if (arret(client)) {
+      servo_platforme.write(90);   // arrête le servo
       moteur(0,0);
-      return;
+      return 1;                    // signale le stop
     }
+    envoyer_icm(client);
     servo_platforme.write(vitesse);
-    delay(50);
+    delay(20);
   }
-  // arret de la plateforme
   servo_platforme.write(90);
-
   // Envoie des infos au drone
   if (vitesse > 90) {
     envoyerDonnees("PTF_DC");
@@ -257,7 +285,9 @@ void plateforme(WiFiClient &client, Servo &servo_platforme, int vitesse, int tem
   if (vitesse < 90) {
     envoyerDonnees("PTF_MT");
   }
+  return 0;
 }
+
 
 // fonction pour arreter les fonctions
 int arret(WiFiClient &client){
@@ -272,21 +302,25 @@ int arret(WiFiClient &client){
 }
 
 
-void tourne(WiFiClient &client, int nb_tours, sensors_event_t &accel, sensors_event_t &gyro,sensors_event_t &temp,sensors_event_t &mag){
-  Serial.println("dedans");
-  int i = 0;
+// direction : 'G' = tourne a gauche (roue droite tourne), 'D' = tourne a droite (roue gauche tourne)
+void tourne(WiFiClient &client, int nb_tours, char direction, sensors_event_t &accel, sensors_event_t &gyro,sensors_event_t &temp,sensors_event_t &mag){
+  Serial.print("tourne ");Serial.println(direction);
   int nb = 0;
-  int x_up;
+  int x_up = 0;
   int x_up_p = 0;
   float gx;
-  icm.getEvent(&accel, &gyro, &temp, &mag);
-  gx = gyro.gyro.x ;
-  moteur(0,118);
+
+  // vitesses des roues (gauche, droite) selon la direction
+  int pwm_g = (direction == 'D') ? 118 : 0;
+  int pwm_d = (direction == 'D') ? 0 : 118;
+  // quand c'est l'autre roue qui tourne, le robot penche de l'autre cote : on inverse le signe du gyro
+  float signe = (direction == 'D') ? -1.0 : 1.0;
+
+  moteur(pwm_g, pwm_d);
 
   while(nb<nb_tours){
-    //Serial.println("oui");
     icm.getEvent(&accel, &gyro, &temp, &mag);
-    gx = gyro.gyro.x ;
+    gx = signe * gyro.gyro.x ;
 
     if ((gx) > 0.7){
       x_up = 1;
@@ -310,7 +344,7 @@ void tourne(WiFiClient &client, int nb_tours, sensors_event_t &accel, sensors_ev
       nb = nb+1;
       moteur(0,0);
       delay(500);
-      moteur(0,118);
+      moteur(pwm_g, pwm_d);
       
     }
 
@@ -329,16 +363,7 @@ void avance_controlee(WiFiClient &client, int vitesse_1, int vitesse_2, int vite
   int x_up_p = 0;
 
 
-  icm.getEvent(&accel, &gyro, &temp, &mag);
-  gyro_y = gyro.gyro.y ;
-
-  Serial.print(gyro_y);client.println(";");
-
-  client.print("ICM;");
-  client.print(gyro.gyro.y);
-  client.println(";");
-  client.print("0");
-  client.println(";");
+  envoyer_icm(client);   // lit l'IMU et envoie ICM;gyro;courant; au PC
 
   if (arret(client)) {
     moteur(0,0);
@@ -346,22 +371,41 @@ void avance_controlee(WiFiClient &client, int vitesse_1, int vitesse_2, int vite
   }
 
   moteur(vitesse_1,vitesse_1D);
-  delay(temps_1);
 
-  // si le robot commence à pencher vers l'avant, on ralentit pour éviter le choc
-  if (gyro_y < - 0.1){ // tester plusieurs valeurs
+  // phase 1 : avance a vitesse_1 pendant temps_1 (en continuant d'envoyer les donnees)
+  for (int i = 0; i < temps_1/50; i++) {
+    envoyer_icm(client);
+    if (arret(client)) {
+      moteur(0,0);
+      return;
+    }
+    delay(50);
+  }
+
+  // phase 2 : attendre que le robot commence a pencher vers l'avant (gyro_y < -0.1)
+  while (1) {
+    envoyer_icm(client);       // lit l'IMU et envoie les donnees au PC
+    gyro_y = gyro.gyro.y ;
+    if (gyro_y < -0.08) {       // seuil a ajuster si besoin
+      Serial.print("ralentissement, gyro_y = ");Serial.println(gyro_y);
+      break;
+    }
+    if (arret(client)) {
+      moteur(0,0);
+      return;
+    }
+    delay(20);
+  }
+
+  // phase 3 : on ralentit pour eviter le choc
+  {
     moteur(vitesse_2,vitesse_2D);
 
     // tant qu'il n'y a pas eu le choc
     while (1){
 
-      icm.getEvent(&accel, &gyro, &temp, &mag);
-      
-      client.print("ICM;");
-      client.print(gyro.gyro.y);
-      client.println(";");
-      client.print("0");
-      client.println(";");
+      envoyer_icm(client);       // lit l'IMU et envoie les donnees au PC
+      gyro_y = gyro.gyro.y ;     // mise a jour de gyro_y a chaque tour
 
       if (gyro_y > 0.42){
         x_up = 1;
@@ -378,6 +422,7 @@ void avance_controlee(WiFiClient &client, int vitesse_1, int vitesse_2, int vite
 
       if (arret(client)) {
         moteur(0,0);
+        servo_platforme.write(90);
         return;
       }
 
@@ -392,6 +437,7 @@ void avance_controlee(WiFiClient &client, int vitesse_1, int vitesse_2, int vite
 
     if (arret(client)) {
       moteur(0,0);
+      servo_platforme.write(90);
       return;
     }
         
@@ -421,15 +467,15 @@ void info_etat(WiFiClient &client, sensors_event_t &accel, sensors_event_t &gyro
   client.print(gyro_y);client.print(";");
   client.print(gyro_z);client.println(";");
 
-  Serial.print(accel_x);client.print(";");
-  Serial.print(accel_y);client.print(";");
-  Serial.print(accel_z);client.print(";");
-  Serial.print(mag_x);client.print(";");
-  Serial.print(mag_y);client.print(";");
-  Serial.print(mag_z);client.print(";");
-  Serial.print(gyro_x);client.print(";");
-  Serial.print(gyro_y);client.print(";");
-  Serial.print(gyro_z);client.println(";");
+  Serial.print(accel_x);Serial.print(";");
+  Serial.print(accel_y);Serial.print(";");
+  Serial.print(accel_z);Serial.print(";");
+  Serial.print(mag_x);Serial.print(";");
+  Serial.print(mag_y);Serial.print(";");
+  Serial.print(mag_z);Serial.print(";");
+  Serial.print(gyro_x);Serial.print(";");
+  Serial.print(gyro_y);Serial.print(";");
+  Serial.print(gyro_z);Serial.println(";");
 
 
 }
@@ -448,7 +494,7 @@ void afficher_icm(WiFiClient &client, sensors_event_t &accel, sensors_event_t &g
     float gyro_x = gyro.gyro.x ;
     float gyro_y = gyro.gyro.y ;
     float gyro_z = gyro.gyro.z ;
-    float courant = analogRead(15);
+    int courant = lire_courant();
 
     Serial.print(accel_x);Serial.print(";");
     Serial.print(accel_y);Serial.print(";");
@@ -496,6 +542,9 @@ void go(WiFiClient &client, sensors_event_t &accel, sensors_event_t &gyro,sensor
   client.print(222);
   client.println(";");
   delay(1500);
+
+  monte(client, nb_marche, vitesse_monter, accel, gyro, temp, mag, temps_monter, temps_descente, plat_monter, plat_descente);
+
 }
 
 void envoie_donnees(WiFiClient &client,  int etat, int marche, sensors_event_t &accel, sensors_event_t &gyro,sensors_event_t &temp,sensors_event_t &mag){
@@ -651,9 +700,50 @@ void nb_avance (int &nb_tr_gauche, int &nb_tr_droite, int &nb_tr_avance, int &et
 void envoyer_icm(WiFiClient &client) {
   icm.getEvent(&accel, &gyro, &temp, &mag);
   // float distance = capteur_us();
+
+  plot_gy7 = plot_gy6;
+  plot_gy6 = plot_gy5;
+  plot_gy5 = plot_gy4;
+  plot_gy4 = plot_gy3;
+  plot_gy3 = plot_gy2;
+  plot_gy2 = plot_gy1;
+  plot_gy1 = gyro.gyro.y;
+  if (plot_nb_mesures < 7) {
+    plot_nb_mesures++;
+  }
+
+  float moyenne = (plot_gy1 + plot_gy2 + plot_gy3 + plot_gy4 +
+                   plot_gy5 + plot_gy6 + plot_gy7) /7 ;
+ 
+  float courant = moyenne_courant(lire_courant());
+  Serial.println(courant);
   client.print("ICM;");
-  client.print(gyro.gyro.y);
+  client.print(gyro.gyro.y);   // graphique 1 : gyro sur y
   client.print(";");
-  client.print(1);
+  client.print(courant);       // graphique 2 : courant (moyenne glissante)
   client.println(";");
+}
+
+// moyenne glissante du courant sur les NB_MESURES_COURANT dernieres valeurs
+#define NB_MESURES_COURANT 3
+float moyenne_courant(int nouvelle_valeur) {
+  static int  valeurs[NB_MESURES_COURANT] = {0};
+  static int  index = 0;        // case ou ecrire la prochaine valeur
+  static int  nb_valeurs = 0;   // nombre de cases remplies (au demarrage < NB_MESURES_COURANT)
+  static long somme = 0;
+
+  somme -= valeurs[index];      // retire la valeur la plus ancienne
+  valeurs[index] = nouvelle_valeur;
+  somme += nouvelle_valeur;
+  index = (index + 1) % NB_MESURES_COURANT;
+  if (nb_valeurs < NB_MESURES_COURANT) {
+    nb_valeurs++;
+  }
+
+  return (float)somme / nb_valeurs;
+}
+
+// valeur brute de l'ADC (0 a 4095), sans conversion
+int lire_courant (){
+  return analogRead(PIN_COURANT);
 }

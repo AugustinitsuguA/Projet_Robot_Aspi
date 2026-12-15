@@ -35,9 +35,11 @@ class MainWindow(QMainWindow):
         
         super().__init__()
 
-        # initialisation des listes de données pour le graphique
-        self.donnee_x = [0,1]
-        self.donnee_y = [0,0]
+        # initialisation des listes de données pour les graphiques
+        self.temps = []          # numéro de la mesure (axe x commun)
+        self.val_gyro = []       # gyro sur y
+        self.val_courant = []    # courant (valeur brute moyennée)
+        self.compteur = 0
         self.max_points = 200
 
         self.setStyleSheet(STYLE)       
@@ -132,7 +134,7 @@ class MainWindow(QMainWindow):
         self.scene = QGraphicsScene()
         self.view = QGraphicsView(self.scene)
 
-        layout_centre.addWidget(self.view, 4)
+        # layout_centre.addWidget(self.view, 4)   # zone vide, remplacée par les deux graphiques
 
 
         # placement des layout
@@ -152,7 +154,7 @@ class MainWindow(QMainWindow):
         # zone de plot 
       
         self.b_nb_tour = QLabel("nombre de marches montées")
-        self.b_distance = QLabel("distance")
+        self.b_distance = QLabel("courant")
         self.b_distance_val = QLabel("0")
         self.b_nb_tour_val = QLabel(str(nb_marche))
         self.b_nb_tour_d = QLabel("action en cours")
@@ -187,11 +189,18 @@ class MainWindow(QMainWindow):
 
         self.b_drone.clicked.connect(self.popup_drone)
 
-        #graphique
-        self.plot_widget = pg.PlotWidget()
-        self.curve = self.plot_widget.plot()
-        layout_centre.addWidget(self.plot_widget)
-        self.curve.setData(self.donnee_x, self.donnee_y)
+        # graphiques : gyro sur y et courant
+        self.plot_gyro = pg.PlotWidget(title="Gyro Y (rad/s)")
+        self.plot_gyro.showGrid(x=True, y=True)
+        self.curve_gyro = self.plot_gyro.plot(pen=pg.mkPen("c", width=2))
+
+        self.plot_courant = pg.PlotWidget(title="Courant (valeur brute ADC)")
+        self.plot_courant.showGrid(x=True, y=True)
+        self.curve_courant = self.plot_courant.plot(pen=pg.mkPen("y", width=2))
+        self.plot_courant.setXLink(self.plot_gyro)   # les deux graphiques défilent ensemble
+
+        layout_centre.insertWidget(0, self.plot_gyro, 2)
+        layout_centre.insertWidget(1, self.plot_courant, 2)
 
         # socket persistante pour recevoir le flux ICM en continu
 
@@ -218,8 +227,14 @@ class MainWindow(QMainWindow):
             type_msg = champs[0]
 
             if type_msg == "ICM":
-                self.maj_graphique(float(champs[1]))
-                self.b_distance_val.setText(str(champs[2]))
+                try:
+                    gyro_y = float(champs[1])
+                    courant = float(champs[2])
+                except (IndexError, ValueError):
+                    print("Message ICM invalide :", data)
+                    continue
+                self.maj_graphique(gyro_y, courant)
+                self.b_distance_val.setText(f"{courant:.0f}")
             elif type_msg == "ETAT":
                 self.b_nb_tour_val.setText(champs[1])
                 self.b_nb_tour_d_val.setText(champs[2])
@@ -236,15 +251,20 @@ class MainWindow(QMainWindow):
         self.link.write(ligne.encode())
 
 
-    def maj_graphique(self, x):
-        self.donnee_x.append(x)
-        self.donnee_y.append(self.donnee_y[-1]+1)
+    def maj_graphique(self, gyro_y, courant):
+        self.compteur += 1
+        self.temps.append(self.compteur)
+        self.val_gyro.append(gyro_y)
+        self.val_courant.append(courant)
 
-        if len(self.donnee_x) > self.max_points :
-            self.donnee_x = self.donnee_x[-self.max_points:]
-            self.donnee_y = self.donnee_y[-self.max_points:]       
+        # on ne garde que les max_points dernières mesures
+        if len(self.temps) > self.max_points :
+            self.temps = self.temps[-self.max_points:]
+            self.val_gyro = self.val_gyro[-self.max_points:]
+            self.val_courant = self.val_courant[-self.max_points:]
 
-        self.curve.setData(self.donnee_y, self.donnee_x)
+        self.curve_gyro.setData(self.temps, self.val_gyro)
+        self.curve_courant.setData(self.temps, self.val_courant)
 
     def on_link_error(self, socket_error):
         print("Erreur de connexion :", socket_error)
